@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IslandChain - Own Your Piece of Paradise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f0d;
+            --bg-secondary: #111916;
+            --bg-tertiary: #1a2420;
+            --bg-card: #151d19;
+            --border-color: #2a3632;
+            --text-primary: #f5f7f6;
+            --text-secondary: #a8b5af;
+            --text-muted: #6b7c73;
+            --accent-primary: #10b981;
+            --accent-secondary: #34d399;
+            --accent-gold: #d4a853;
+            --accent-red: #ef4444;
+            --accent-purple: #a855f7;
+            --eth-color: #627eea;
+            --btc-color: #f7931a;
+            --usdc-color: #2775ca;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(10, 15, 13, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #059669, #0891b2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg { width: 24px; height: 24px; color: white; }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-tagline {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav { display: flex; gap: 32px; }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--accent-secondary); }
+
+        .header-actions { display: flex; gap: 16px; align-items: center; }
+
+        .wallet-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .wallet-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+        }
+
+        .cart-btn {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-btn svg { width: 20px; height: 20px; }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 20px;
+            height: 20px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-primary);
+        }
+
+        .cart-badge:empty { display: none; }
+
+        /* Main */
+        .main { padding-top: 80px; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 80px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(8, 145, 178, 0.1));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span { color: var(--accent-secondary); }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 24px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Section */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 32px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+        }
+
+        .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            position: relative;
+            height: 200px;
+        }
+
+        .product-image-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-bg svg { width: 64px; height: 64px; opacity: 0.2; }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-badge.premium { color: var(--accent-gold); }
+        .product-badge.new { color: var(--accent-secondary); }
+        .product-badge.sold { color: var(--accent-red); }
+
+        .product-content { padding: 20px; }
+
+        .product-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .product-location svg { width: 14px; height: 14px; }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .product-features {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .product-feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .product-feature svg { width: 16px; height: 16px; color: var(--accent-primary); }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+        }
+
+        .product-price-eth {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn svg { width: 18px; height: 18px; }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover { background: var(--accent-secondary); }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-crypto {
+            background: linear-gradient(135deg, var(--eth-color), var(--accent-purple));
+            color: white;
+        }
+
+        .btn-block { width: 100%; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Cart Sidebar */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+        }
+
+        .cart-overlay.active { display: block; }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            z-index: 201;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active { right: 0; }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info { flex: 1; }
+        .cart-item-title { font-weight: 600; margin-bottom: 4px; }
+        .cart-item-location { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+        .cart-item-price { font-weight: 700; color: var(--accent-secondary); }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .cart-item-remove:hover { color: var(--accent-red); }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-muted);
+        }
+
+        .cart-empty svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.3; }
+
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .cart-summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding-top: 16px;
+            margin-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cart-summary-row.total span:last-child { color: var(--accent-secondary); }
+
+        /* Pages */
+        .page {
+            display: none;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 32px;
+        }
+
+        .page.active { display: block; }
+
+        /* Checkout */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+        }
+
+        .checkout-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .checkout-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--bg-primary);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .payment-option {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .payment-option:hover { border-color: var(--accent-primary); }
+
+        .payment-option.selected {
+            border-color: var(--accent-primary);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .payment-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .payment-icon.eth { background: var(--eth-color); color: white; }
+        .payment-icon.btc { background: var(--btc-color); color: white; }
+        .payment-icon.usdc { background: var(--usdc-color); color: white; }
+
+        .payment-name { font-weight: 600; margin-bottom: 4px; }
+        .payment-amount { font-size: 0.8rem; color: var(--text-secondary); }
+
+        .order-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-item:last-child { border-bottom: none; }
+
+        .order-item-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+        }
+
+        .order-item-info { flex: 1; }
+        .order-item-title { font-weight: 600; font-size: 0.95rem; }
+        .order-item-location { font-size: 0.8rem; color: var(--text-muted); }
+        .order-item-price { font-weight: 600; color: var(--accent-secondary); margin-top: 4px; }
+
+        /* Complete */
+        .complete-content {
+            text-align: center;
+            padding: 60px 24px;
+        }
+
+        .complete-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .complete-icon svg { width: 40px; height: 40px; color: var(--accent-primary); }
+
+        .complete-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .complete-content p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .blockchain-record {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .blockchain-record-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .blockchain-record-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .blockchain-record-row span:first-child { color: var(--text-muted); }
+
+        .blockchain-record-row.hash span:last-child {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+        }
+
+        /* Purchases */
+        .purchases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .purchase-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .purchase-header {
+            padding: 16px 20px;
+            background: var(--bg-tertiary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .purchase-order-id {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+        }
+
+        .purchase-date { font-size: 0.8rem; color: var(--text-muted); }
+
+        .purchase-body { padding: 20px; }
+
+        .purchase-parcel {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .purchase-parcel-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+        }
+
+        .purchase-parcel-title { font-weight: 600; margin-bottom: 4px; }
+        .purchase-parcel-location { font-size: 0.85rem; color: var(--text-muted); }
+
+        .purchase-blockchain {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .purchase-blockchain-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .purchase-blockchain-hash {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-primary);
+            word-break: break-all;
+        }
+
+        .purchase-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .purchase-amount {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+        }
+
+        .purchase-crypto {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .crypto-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Blockchain Page */
+        .blockchain-viz {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+
+        .block-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 300px;
+            flex-shrink: 0;
+        }
+
+        .block-card.tampered { border-color: var(--accent-red); }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .block-number {
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .block-type {
+            font-size: 0.65rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .block-type.genesis { background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); }
+        .block-type.purchase { background: rgba(16, 185, 129, 0.2); color: var(--accent-primary); }
+
+        .block-field { margin-bottom: 12px; }
+
+        .block-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .block-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: var(--bg-tertiary);
+            padding: 8px;
+            border-radius: 6px;
+            word-break: break-all;
+            color: var(--text-secondary);
+        }
+
+        .block-value.primary { color: var(--accent-primary); }
+
+        .chain-arrow {
+            display: flex;
+            align-items: center;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Processing Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-image {
+            height: 220px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body { padding: 32px; }
+
+        .modal-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .modal-location svg { width: 14px; height: 14px; }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+        }
+
+        .modal-features {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-feature svg { width: 20px; height: 20px; color: var(--accent-primary); }
+
+        .modal-description {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .modal-price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+        }
+
+        .modal-crypto-prices { display: flex; gap: 12px; }
+
+        .modal-crypto-tag {
+            padding: 6px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mini-badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.55rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .processing-modal {
+            text-align: center;
+            padding: 48px;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Processing Stages */
+        .processing-stages {
+            text-align: left;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .processing-stage {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+        }
+
+        .stage-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .stage-icon.pending {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .stage-icon.processing {
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-primary);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .stage-icon.complete {
+            background: var(--accent-primary);
+            border: 2px solid var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .stage-info { flex: 1; }
+
+        .stage-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .stage-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stage-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-primary);
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stage-connector {
+            width: 2px;
+            height: 20px;
+            background: var(--border-color);
+            margin-left: 19px;
+        }
+
+        .stage-connector.complete {
+            background: var(--accent-primary);
+        }
+
+        /* Transaction Timeline in Purchases */
+        .transaction-timeline {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .timeline-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .timeline-stage {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .timeline-dot.reserved { background: var(--accent-gold); }
+        .timeline-dot.payment { background: var(--eth-color); }
+        .timeline-dot.ownership { background: var(--accent-primary); }
+
+        .timeline-content { flex: 1; }
+
+        .timeline-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .timeline-hash {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .timeline-line {
+            width: 2px;
+            height: 16px;
+            background: var(--border-color);
+            margin-left: 5px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 400;
+        }
+
+        .toast {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.success { border-left: 3px solid var(--accent-primary); }
+        .toast.error { border-left: 3px solid var(--accent-red); }
+
+        .toast svg { width: 20px; height: 20px; }
+        .toast.success svg { color: var(--accent-primary); }
+        .toast.error svg { color: var(--accent-red); }
+
+        /* Tampering Alert Banner */
+        .tamper-alert {
+            display: none;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1));
+            border-bottom: 1px solid var(--accent-red);
+            padding: 16px 32px;
+            position: fixed;
+            top: 77px;
+            left: 0;
+            right: 0;
+            z-index: 99;
+            animation: alertPulse 2s ease-in-out infinite;
+        }
+
+        .tamper-alert.active { display: block; }
+
+        @keyframes alertPulse {
+            0%, 100% { background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1)); }
+            50% { background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(220, 38, 38, 0.2)); }
+        }
+
+        .tamper-alert-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .tamper-alert-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .tamper-alert-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(239, 68, 68, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tamper-alert-icon svg { width: 24px; height: 24px; color: var(--accent-red); }
+
+        .tamper-alert-text h4 {
+            color: var(--accent-red);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .tamper-alert-text p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .tamper-alert-text span {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-red);
+        }
+
+        .btn-restore {
+            background: var(--accent-red);
+            color: white;
+            white-space: nowrap;
+        }
+
+        .btn-restore:hover { background: #dc2626; }
+
+        /* Affected purchase warning */
+        .purchase-card.affected {
+            border-color: var(--accent-red);
+            position: relative;
+        }
+
+        .purchase-card.affected::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(239, 68, 68, 0.05);
+            pointer-events: none;
+            border-radius: 16px;
+        }
+
+        .affected-badge {
+            display: none;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-red);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .purchase-card.affected .affected-badge { display: flex; align-items: center; gap: 6px; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Disabled state for buttons */
+        .chain-invalid .btn-primary:not(.btn-restore),
+        .chain-invalid .btn-crypto {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Tampering modal */
+        .tamper-modal-content {
+            padding: 32px;
+            text-align: center;
+        }
+
+        .tamper-modal-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(239, 68, 68, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .tamper-modal-icon svg { width: 40px; height: 40px; color: var(--accent-red); }
+
+        .tamper-details {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+            margin: 24px 0;
+        }
+
+        .tamper-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tamper-detail-row:last-child { border-bottom: none; }
+
+        .tamper-detail-row span:first-child { color: var(--text-muted); }
+
+        .tamper-detail-row .original { color: var(--accent-primary); }
+        .tamper-detail-row .tampered { color: var(--accent-red); text-decoration: line-through; }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .header-inner { padding: 12px 16px; }
+            .nav { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 40px 16px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .checkout-grid { grid-template-columns: 1fr; }
+            .payment-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <div class="logo-text">IslandChain</div>
+                    <div class="logo-tagline">Own Your Paradise</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <span class="nav-link active" onclick="showPage('shop')">Browse Islands</span>
+                <span class="nav-link" onclick="showPage('purchases')">My Properties</span>
+                <span class="nav-link" onclick="showPage('blockchain')">Blockchain</span>
+            </nav>
+            <div class="header-actions">
+                <div class="wallet-btn">
+                    <span class="wallet-dot"></span>
+                    <span>0x7a23...f9d1</span>
+                </div>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tampering Alert Banner -->
+    <div class="tamper-alert" id="tamperAlert">
+        <div class="tamper-alert-inner">
+            <div class="tamper-alert-content">
+                <div class="tamper-alert-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="tamper-alert-text">
+                    <h4>⚠ Blockchain Integrity Compromised</h4>
+                    <p>Tampering detected at <span id="tamperBlockNum">Block #1</span>. All transactions are suspended until integrity is restored.</p>
+                </div>
+            </div>
+            <button class="btn btn-restore" onclick="restoreBlockchain()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M23 4v6h-6"></path>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                Restore Blockchain
+            </button>
+        </div>
+    </div>
+
+    <main class="main">
+        <div id="shopPage">
+            <section class="hero">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    Blockchain Secured Ownership
+                </div>
+                <h1>Own a Piece of <span>Paradise</span></h1>
+                <p>Exclusive island parcels with blockchain-verified ownership. Pay with cryptocurrency, own forever.</p>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Available Island Parcels</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterParcels('all')">All Islands</button>
+                        <button class="filter-btn" onclick="filterParcels('premium')">Premium</button>
+                        <button class="filter-btn" onclick="filterParcels('beachfront')">Beachfront</button>
+                        <button class="filter-btn" onclick="filterParcels('hillside')">Hillside</button>
+                    </div>
+                </div>
+                <div class="product-grid" id="productGrid"></div>
+            </section>
+        </div>
+
+        <div id="checkoutPage" class="page">
+            <div class="section-header" style="margin-bottom: 32px;">
+                <h2 class="section-title">Checkout</h2>
+                <button class="btn btn-secondary" onclick="showPage('shop')">← Continue Shopping</button>
+            </div>
+            <div class="checkout-grid">
+                <div>
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title"><span class="step-num">1</span> Select Cryptocurrency</h3>
+                        <div class="payment-options">
+                            <div class="payment-option selected" onclick="selectPayment('eth')">
+                                <div class="payment-icon eth">Ξ</div>
+                                <div class="payment-name">Ethereum</div>
+                                <div class="payment-amount" id="payEth">-- ETH</div>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('btc')">
+                                <div class="payment-icon btc">₿</div>
+                                <div class="payment-name">Bitcoin</div>
+                                <div class="payment-amount" id="payBtc">-- BTC</div>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('usdc')">
+                                <div class="payment-icon usdc">$</div>
+                                <div class="payment-name">USDC</div>
+                                <div class="payment-amount" id="payUsdc">-- USDC</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title"><span class="step-num">2</span> Confirm Wallet</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">Ownership will be registered to your connected wallet address.</p>
+                        <div style="background: var(--bg-tertiary); padding: 16px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">CONNECTED WALLET</div>
+                                <div style="font-family: 'JetBrains Mono', monospace; color: var(--accent-primary);">0x7a23b8f91c2e4d5a6b7c8d9e0f1a2b3c4d5e6f9d1</div>
+                            </div>
+                            <span class="wallet-dot"></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-crypto btn-block" style="padding: 18px; font-size: 1rem;" onclick="processCheckout()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        Complete Purchase
+                    </button>
+                </div>
+                <div>
+                    <div class="checkout-section">
+                        <h3 class="checkout-section-title">Order Summary</h3>
+                        <div id="checkoutItems"></div>
+                        <div style="border-top: 1px solid var(--border-color); margin-top: 16px; padding-top: 16px;">
+                            <div class="cart-summary-row"><span>Subtotal</span><span id="checkoutSubtotal">$0</span></div>
+                            <div class="cart-summary-row"><span>Network Fee</span><span>~$25</span></div>
+                            <div class="cart-summary-row total"><span>Total</span><span id="checkoutTotal">$0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="completePage" class="page">
+            <div class="complete-content">
+                <div class="complete-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2>Purchase Complete!</h2>
+                <p>Your island parcel ownership has been permanently recorded on the blockchain through 3 immutable stages.</p>
+                <div class="blockchain-record" style="max-width: 550px;">
+                    <div class="blockchain-record-title">Transaction Lifecycle</div>
+                    <div class="blockchain-record-row"><span>Order ID</span><span id="completeOrderId">--</span></div>
+                    <div class="blockchain-record-row"><span>Blocks Created</span><span id="completeBlock">--</span></div>
+                    <div style="border-top: 1px solid var(--border-color); margin: 12px 0; padding-top: 12px;">
+                        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 0;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--bg-primary); font-weight: 700;">1</div>
+                            <span style="flex: 1; font-size: 0.85rem;">Reserved</span>
+                            <span style="color: var(--accent-primary);">✓</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 0;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--eth-color); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: white; font-weight: 700;">2</div>
+                            <span style="flex: 1; font-size: 0.85rem;">Payment Confirmed</span>
+                            <span style="color: var(--accent-primary);">✓</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 0;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--accent-primary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--bg-primary); font-weight: 700;">3</div>
+                            <span style="flex: 1; font-size: 0.85rem;">Ownership Transferred</span>
+                            <span style="color: var(--accent-primary);">✓</span>
+                        </div>
+                    </div>
+                    <div class="blockchain-record-row hash" style="border-top: 1px solid var(--border-color); padding-top: 12px;"><span>Final Hash</span><span id="completeHash">--</span></div>
+                    <div class="blockchain-record-row"><span>Status</span><span style="color: var(--accent-primary);">✓ All Stages Verified</span></div>
+                </div>
+                <div style="display: flex; gap: 16px; justify-content: center;">
+                    <button class="btn btn-primary" onclick="showPage('purchases')">View My Properties</button>
+                    <button class="btn btn-secondary" onclick="showPage('shop')">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="purchasesPage" class="page">
+            <div class="section-header" style="margin-bottom: 32px;">
+                <h2 class="section-title">My Properties</h2>
+            </div>
+            <div class="purchases-grid" id="purchasesGrid">
+                <div class="cart-empty" style="grid-column: 1 / -1;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    <div style="font-weight: 500; margin-bottom: 8px;">No properties yet</div>
+                    <div>Your owned island parcels will appear here</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="blockchainPage" class="page">
+            <div class="section-header" style="margin-bottom: 32px;">
+                <h2 class="section-title">Blockchain Explorer</h2>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Chain Status:</span>
+                        <span id="chainStatus" style="display: flex; align-items: center; gap: 6px; color: var(--accent-primary);"><span class="wallet-dot"></span>Valid</span>
+                    </div>
+                    <button class="btn btn-restore" id="headerRestoreBtn" style="display: none;" onclick="restoreBlockchain()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M23 4v6h-6"></path>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        Restore
+                    </button>
+                </div>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Every island purchase is permanently recorded on the blockchain. Each block is cryptographically linked to the previous one, making records tamper-proof.</p>
+            <div class="blockchain-viz" id="blockchainViz"></div>
+            <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="demonstrateTamper()" id="tamperDemoBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Demonstrate Tampering Detection
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Shopping Cart</h3>
+            <button class="cart-close" onclick="toggleCart()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+            <div class="cart-summary-row total"><span>Total</span><span id="cartTotal">$0</span></div>
+            <button class="btn btn-primary btn-block" style="margin-top: 20px;" onclick="goToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-image" id="modalImage">
+                <button class="modal-close" onclick="closeModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span id="modalLocation">Location</span></div>
+                <h2 class="modal-title" id="modalTitle">Parcel Name</h2>
+                <div class="modal-features" id="modalFeatures"></div>
+                <p class="modal-description" id="modalDescription">Description</p>
+                <div class="modal-price-section">
+                    <div class="modal-price" id="modalPrice">$0</div>
+                    <div class="modal-crypto-prices" id="modalCrypto"></div>
+                </div>
+                <button class="btn btn-primary btn-block" id="modalAddBtn" onclick="addFromModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Processing Modal -->
+    <div class="modal-overlay" id="processingModal">
+        <div class="modal" style="max-width: 480px;">
+            <div class="processing-modal">
+                <h3 style="margin-bottom: 24px;">Processing Transaction</h3>
+                <div class="processing-stages">
+                    <div class="processing-stage" id="stage1">
+                        <div class="stage-icon pending">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"></circle></svg>
+                        </div>
+                        <div class="stage-info">
+                            <div class="stage-title">Reserving Parcel</div>
+                            <div class="stage-desc">Locking parcel on blockchain...</div>
+                        </div>
+                        <div class="stage-status" id="stage1Status"></div>
+                    </div>
+                    <div class="stage-connector"></div>
+                    <div class="processing-stage" id="stage2">
+                        <div class="stage-icon pending">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"></circle></svg>
+                        </div>
+                        <div class="stage-info">
+                            <div class="stage-title">Confirming Payment</div>
+                            <div class="stage-desc">Verifying crypto transaction...</div>
+                        </div>
+                        <div class="stage-status" id="stage2Status"></div>
+                    </div>
+                    <div class="stage-connector"></div>
+                    <div class="processing-stage" id="stage3">
+                        <div class="stage-icon pending">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"></circle></svg>
+                        </div>
+                        <div class="stage-info">
+                            <div class="stage-title">Transferring Ownership</div>
+                            <div class="stage-desc">Recording ownership on blockchain...</div>
+                        </div>
+                        <div class="stage-status" id="stage3Status"></div>
+                    </div>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 24px;">Each stage creates an immutable record on the blockchain</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tampering Detection Modal -->
+    <div class="modal-overlay" id="tamperModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="tamper-modal-content">
+                <div class="tamper-modal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+                <h2 style="color: var(--accent-red); margin-bottom: 8px;">Tampering Detected!</h2>
+                <p style="color: var(--text-secondary);">The blockchain integrity check has failed. Unauthorized modification detected.</p>
+
+                <div class="tamper-details">
+                    <div class="tamper-detail-row">
+                        <span>Affected Block</span>
+                        <span id="tamperModalBlock" style="color: var(--accent-red); font-weight: 600;">#1</span>
+                    </div>
+                    <div class="tamper-detail-row">
+                        <span>Transaction</span>
+                        <span id="tamperModalOrder">ORD-1001</span>
+                    </div>
+                    <div class="tamper-detail-row">
+                        <span>Original Value</span>
+                        <span id="tamperModalOriginal" class="original">$450,000</span>
+                    </div>
+                    <div class="tamper-detail-row">
+                        <span>Tampered Value</span>
+                        <span id="tamperModalTampered" class="tampered">$1</span>
+                    </div>
+                    <div class="tamper-detail-row">
+                        <span>Detection Method</span>
+                        <span>Hash Mismatch</span>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 24px;">
+                    All purchases from this block onward are now flagged as unverified. New transactions are disabled until the blockchain is restored.
+                </p>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-restore btn-block" onclick="restoreBlockchain()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <path d="M23 4v6h-6"></path>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        Restore Blockchain
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeTamperModal()" style="min-width: 100px;">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const cryptoPrices = { eth: 2450, btc: 43500, usdc: 1 };
+
+        const parcels = [
+            { id: 'ISL-001', name: 'Sunset Bay Estate', location: 'Maldives Atoll, South Pacific', size: 2500, price: 450000, type: 'beachfront', badge: 'premium', gradient: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #dc2626 100%)', description: 'Premium beachfront parcel with stunning sunset views. Crystal clear waters and pristine white sand beach. Perfect for a luxury villa.' },
+            { id: 'ISL-002', name: 'Coral Garden Retreat', location: 'Fiji Islands, Oceania', size: 1800, price: 285000, type: 'beachfront', badge: 'new', gradient: 'linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #0284c7 100%)', description: 'Beautiful coral reef surroundings with vibrant marine life. Ideal for eco-tourism or private retreat.' },
+            { id: 'ISL-003', name: 'Palm Heights Villa', location: 'Caribbean Sea, West Indies', size: 3200, price: 520000, type: 'hillside', badge: 'premium', gradient: 'linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)', description: 'Elevated hillside parcel with panoramic ocean views. Lush tropical vegetation and natural spring.' },
+            { id: 'ISL-004', name: 'Azure Lagoon', location: 'Seychelles, Indian Ocean', size: 1500, price: 195000, type: 'beachfront', badge: null, gradient: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%)', description: 'Tranquil lagoon frontage with calm, warm waters. Excellent for water sports and relaxation.' },
+            { id: 'ISL-005', name: 'Emerald Cliff Estate', location: 'Thailand Gulf, Southeast Asia', size: 2100, price: 340000, type: 'hillside', badge: 'new', gradient: 'linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%)', description: 'Dramatic cliff-top location with breathtaking views. Dense jungle backdrop with exotic wildlife.' },
+            { id: 'ISL-006', name: 'Starlight Shores', location: 'Bahamas, Atlantic', size: 2800, price: 680000, type: 'beachfront', badge: 'premium', gradient: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%)', description: 'Exclusive beachfront estate. Minimal light pollution for spectacular stargazing. Private cove.' },
+        ];
+
+        // Blockchain
+        function hash(s) {
+            let h = 5381;
+            for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+            return '0x' + Array.from({length: 32}, (_, i) => Math.abs((h * (i + 1)) % 16).toString(16)).join('');
+        }
+
+        class Block {
+            constructor(i, ts, data, prev = '0') {
+                this.index = i;
+                this.timestamp = ts;
+                this.data = data;
+                this.previousHash = prev;
+                this.hash = this.calcHash();
+            }
+            calcHash() { return hash(this.index + this.previousHash + this.timestamp + JSON.stringify(this.data)); }
+        }
+
+        class Blockchain {
+            constructor() { this.chain = [new Block(0, new Date().toISOString(), { type: 'GENESIS', message: 'IslandChain Genesis' }, '0')]; }
+            add(data) {
+                const prev = this.chain[this.chain.length - 1];
+                const block = new Block(this.chain.length, new Date().toISOString(), data, prev.hash);
+                this.chain.push(block);
+                return block;
+            }
+            isValid() {
+                for (let i = 1; i < this.chain.length; i++) {
+                    if (this.chain[i].hash !== this.chain[i].calcHash()) return { valid: false, block: i };
+                    if (this.chain[i].previousHash !== this.chain[i - 1].hash) return { valid: false, block: i };
+                }
+                return { valid: true };
+            }
+        }
+
+        const blockchain = new Blockchain();
+        let cart = [], purchases = [], selectedPayment = 'eth', currentParcel = null, orderNum = 1000;
+        let tamperState = { active: false, blockIndex: null, originalData: null, affectedPurchases: [] };
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productGrid');
+            const items = filter === 'all' ? parcels : parcels.filter(p => p.type === filter || p.badge === filter);
+            grid.innerHTML = items.map(p => {
+                const owned = purchases.find(x => x.parcelId === p.id);
+                const inCart = cart.find(x => x.id === p.id);
+                return `
+                <div class="product-card" onclick="openModal('${p.id}')">
+                    <div class="product-image">
+                        <div class="product-image-bg" style="background: ${p.gradient};">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                        </div>
+                        ${p.badge ? `<span class="product-badge ${p.badge}">${p.badge}</span>` : ''}
+                        ${owned ? '<span class="product-badge sold">OWNED</span>' : ''}
+                    </div>
+                    <div class="product-content">
+                        <div class="product-location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>${p.location}</div>
+                        <h3 class="product-title">${p.name}</h3>
+                        <div class="product-features">
+                            <span class="product-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>${p.size.toLocaleString()} m²</span>
+                            <span class="product-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>${p.type}</span>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                <div class="product-price">$${p.price.toLocaleString()}</div>
+                                <div class="product-price-eth">${(p.price / cryptoPrices.eth).toFixed(2)} ETH</div>
+                            </div>
+                            ${owned ? '<span style="color: var(--accent-primary); font-weight: 600;">✓ Owned</span>' : inCart ? '<span style="color: var(--accent-primary);">In Cart</span>' : `<button class="btn btn-primary" onclick="event.stopPropagation(); addToCart('${p.id}')">Add to Cart</button>`}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderCart() {
+            const items = document.getElementById('cartItems');
+            const footer = document.getElementById('cartFooter');
+            document.getElementById('cartBadge').textContent = cart.length || '';
+            if (!cart.length) {
+                items.innerHTML = '<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><div>Your cart is empty</div></div>';
+                footer.style.display = 'none';
+                return;
+            }
+            footer.style.display = 'block';
+            const total = cart.reduce((s, c) => s + c.price, 0);
+            document.getElementById('cartSubtotal').textContent = `$${total.toLocaleString()}`;
+            document.getElementById('cartTotal').textContent = `$${total.toLocaleString()}`;
+            items.innerHTML = cart.map(c => `
+                <div class="cart-item">
+                    <div class="cart-item-image" style="background: ${c.gradient};"></div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${c.name}</div>
+                        <div class="cart-item-location">${c.location}</div>
+                        <div class="cart-item-price">$${c.price.toLocaleString()}</div>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart('${c.id}')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderCheckout() {
+            const total = cart.reduce((s, c) => s + c.price, 0);
+            document.getElementById('payEth').textContent = `${(total / cryptoPrices.eth).toFixed(4)} ETH`;
+            document.getElementById('payBtc').textContent = `${(total / cryptoPrices.btc).toFixed(6)} BTC`;
+            document.getElementById('payUsdc').textContent = `${total.toLocaleString()} USDC`;
+            document.getElementById('checkoutSubtotal').textContent = `$${total.toLocaleString()}`;
+            document.getElementById('checkoutTotal').textContent = `$${(total + 25).toLocaleString()}`;
+            document.getElementById('checkoutItems').innerHTML = cart.map(c => `
+                <div class="order-item">
+                    <div class="order-item-image" style="background: ${c.gradient};"></div>
+                    <div class="order-item-info">
+                        <div class="order-item-title">${c.name}</div>
+                        <div class="order-item-location">${c.location}</div>
+                        <div class="order-item-price">$${c.price.toLocaleString()}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPurchases() {
+            const grid = document.getElementById('purchasesGrid');
+            if (!purchases.length) {
+                grid.innerHTML = '<div class="cart-empty" style="grid-column: 1 / -1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><div style="font-weight: 500; margin-bottom: 8px;">No properties yet</div><div>Your owned island parcels will appear here</div></div>';
+                return;
+            }
+            grid.innerHTML = purchases.map(p => {
+                const isAffected = tamperState.active && tamperState.affectedPurchases.includes(p.orderId);
+                const hasStages = p.stages && p.stages.reserved;
+                return `
+                <div class="purchase-card ${isAffected ? 'affected' : ''}" style="position: relative;">
+                    <div class="affected-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        </svg>
+                        Unverified
+                    </div>
+                    <div class="purchase-header">
+                        <span class="purchase-order-id">${p.orderId}</span>
+                        <span class="purchase-date">${new Date(p.timestamp).toLocaleDateString()}</span>
+                    </div>
+                    <div class="purchase-body">
+                        <div class="purchase-parcel">
+                            <div class="purchase-parcel-image" style="background: ${p.gradient};"></div>
+                            <div>
+                                <div class="purchase-parcel-title">${p.name}</div>
+                                <div class="purchase-parcel-location">${p.location}</div>
+                            </div>
+                        </div>
+                        ${hasStages ? `
+                        <div class="transaction-timeline">
+                            <div class="timeline-title">Transaction Lifecycle</div>
+                            <div class="timeline-stage">
+                                <div class="timeline-dot reserved"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-label" style="color: var(--accent-gold);">① Reserved</div>
+                                    <div class="timeline-hash">Block #${p.stages.reserved.index} · ${p.stages.reserved.hash.slice(0, 20)}...</div>
+                                </div>
+                            </div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-stage">
+                                <div class="timeline-dot payment"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-label" style="color: var(--eth-color);">② Payment Confirmed</div>
+                                    <div class="timeline-hash">Block #${p.stages.payment.index} · ${p.stages.payment.hash.slice(0, 20)}...</div>
+                                </div>
+                            </div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-stage">
+                                <div class="timeline-dot ownership"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-label" style="color: var(--accent-primary);">③ Ownership Transferred</div>
+                                    <div class="timeline-hash">Block #${p.stages.ownership.index} · ${p.stages.ownership.hash.slice(0, 20)}...</div>
+                                </div>
+                            </div>
+                        </div>
+                        ` : `
+                        <div class="purchase-blockchain" style="${isAffected ? 'border: 1px solid var(--accent-red);' : ''}">
+                            <div class="purchase-blockchain-title" style="${isAffected ? 'color: var(--accent-red);' : ''}">
+                                ${isAffected ? '⚠ Record Compromised' : 'Blockchain Record'}
+                            </div>
+                            <div class="purchase-blockchain-hash" style="${isAffected ? 'color: var(--accent-red);' : ''}">${p.blockHash}</div>
+                        </div>
+                        `}
+                    </div>
+                    <div class="purchase-footer">
+                        <span class="purchase-amount" style="${isAffected ? 'color: var(--accent-red);' : ''}">$${p.price.toLocaleString()}</span>
+                        <span class="purchase-crypto"><span class="crypto-badge" style="background: ${p.crypto === 'eth' ? 'var(--eth-color)' : p.crypto === 'btc' ? 'var(--btc-color)' : 'var(--usdc-color)'};">${p.crypto === 'eth' ? 'Ξ' : p.crypto === 'btc' ? '₿' : '$'}</span>Paid with ${p.crypto.toUpperCase()}</span>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function getBlockTypeStyle(type) {
+            switch(type) {
+                case 'GENESIS': return { bg: 'rgba(168, 85, 247, 0.2)', color: 'var(--accent-purple)', label: 'Genesis' };
+                case 'RESERVED': return { bg: 'rgba(212, 168, 83, 0.2)', color: 'var(--accent-gold)', label: 'Reserved' };
+                case 'PAYMENT_CONFIRMED': return { bg: 'rgba(98, 126, 234, 0.2)', color: 'var(--eth-color)', label: 'Payment' };
+                case 'OWNERSHIP_TRANSFERRED': return { bg: 'rgba(16, 185, 129, 0.2)', color: 'var(--accent-primary)', label: 'Ownership' };
+                default: return { bg: 'rgba(16, 185, 129, 0.2)', color: 'var(--accent-primary)', label: type };
+            }
+        }
+
+        function renderBlockchain() {
+            const v = blockchain.isValid();
+            document.getElementById('chainStatus').innerHTML = v.valid ? '<span class="wallet-dot"></span>Valid' : '<span class="wallet-dot" style="background: var(--accent-red);"></span>Invalid';
+            document.getElementById('chainStatus').style.color = v.valid ? 'var(--accent-primary)' : 'var(--accent-red)';
+
+            // Show/hide restore button in header
+            const restoreBtn = document.getElementById('headerRestoreBtn');
+            const demoBtn = document.getElementById('tamperDemoBtn');
+            if (restoreBtn) restoreBtn.style.display = tamperState.active ? 'inline-flex' : 'none';
+            if (demoBtn) demoBtn.style.display = tamperState.active ? 'none' : 'inline-flex';
+
+            document.getElementById('blockchainViz').innerHTML = blockchain.chain.map((b, i) => {
+                const isTampered = !v.valid && v.block === i;
+                const typeStyle = getBlockTypeStyle(b.data.type);
+                return `
+                ${i > 0 ? '<div class="chain-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>' : ''}
+                <div class="block-card ${isTampered ? 'tampered' : ''}">
+                    <div class="block-header">
+                        <span class="block-number">Block #${b.index}</span>
+                        <span class="block-type" style="background: ${typeStyle.bg}; color: ${typeStyle.color};">${typeStyle.label}</span>
+                    </div>
+                    ${isTampered ? `<div style="background: rgba(239, 68, 68, 0.15); border: 1px solid var(--accent-red); border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-red)" stroke-width="2" width="18" height="18"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>
+                        <span style="color: var(--accent-red); font-size: 0.8rem; font-weight: 600;">TAMPERED - Hash Mismatch</span>
+                    </div>` : ''}
+                    ${b.data.orderId ? `<div class="block-field"><div class="block-label">Order ID</div><div class="block-value">${b.data.orderId}</div></div>` : ''}
+                    ${b.data.parcelName ? `<div class="block-field"><div class="block-label">Parcel</div><div class="block-value">${b.data.parcelName}</div></div>` : ''}
+                    ${b.data.status ? `<div class="block-field"><div class="block-label">Status</div><div class="block-value" style="color: ${typeStyle.color};">${b.data.status}</div></div>` : ''}
+                    ${b.data.crypto ? `<div class="block-field"><div class="block-label">Payment</div><div class="block-value">${b.data.cryptoAmount || ''} ${b.data.crypto.toUpperCase()}</div></div>` : ''}
+                    ${b.data.newOwner ? `<div class="block-field"><div class="block-label">New Owner</div><div class="block-value" style="font-size: 0.65rem;">${b.data.newOwner}</div></div>` : ''}
+                    ${b.data.price !== undefined ? `<div class="block-field"><div class="block-label">Price</div><div class="block-value" style="color: ${isTampered ? 'var(--accent-red)' : 'var(--accent-secondary)'};">${isTampered ? '<s style="opacity: 0.5;">$' + tamperState.originalData?.price?.toLocaleString() + '</s> → ' : ''}$${b.data.price.toLocaleString()}</div></div>` : ''}
+                    <div class="block-field"><div class="block-label">Hash</div><div class="block-value ${isTampered ? '' : 'primary'}" style="${isTampered ? 'color: var(--accent-red);' : ''}">${b.hash}</div></div>
+                    ${isTampered ? `<div class="block-field"><div class="block-label">Expected Hash</div><div class="block-value" style="color: var(--accent-primary);">${b.calcHash()}</div></div>` : ''}
+                    <div class="block-field"><div class="block-label">Previous</div><div class="block-value">${b.previousHash.slice(0, 24)}...</div></div>
+                </div>
+            `}).join('');
+        }
+
+        function addToCart(id) {
+            if (tamperState.active) {
+                toast('Cannot add items while blockchain is compromised', 'error');
+                return;
+            }
+            const p = parcels.find(x => x.id === id);
+            if (!p || cart.find(x => x.id === id) || purchases.find(x => x.parcelId === id)) return;
+            cart.push({ ...p });
+            renderCart();
+            renderProducts();
+            toast('Added to cart', 'success');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            renderCart();
+            renderProducts();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('active');
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function goToCheckout() {
+            if (!cart.length) return;
+            if (tamperState.active) {
+                toast('Cannot checkout while blockchain is compromised', 'error');
+                return;
+            }
+            toggleCart();
+            renderCheckout();
+            showPage('checkout');
+        }
+
+        function selectPayment(m) {
+            selectedPayment = m;
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+            document.querySelector(`.payment-option[onclick="selectPayment('${m}')"]`).classList.add('selected');
+        }
+
+        function resetProcessingStages() {
+            ['stage1', 'stage2', 'stage3'].forEach(id => {
+                const stage = document.getElementById(id);
+                stage.querySelector('.stage-icon').className = 'stage-icon pending';
+                stage.querySelector('.stage-icon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"></circle></svg>';
+            });
+            document.querySelectorAll('.stage-connector').forEach(c => c.classList.remove('complete'));
+            ['stage1Status', 'stage2Status', 'stage3Status'].forEach(id => {
+                document.getElementById(id).textContent = '';
+            });
+        }
+
+        function setStageProcessing(stageNum) {
+            const stage = document.getElementById(`stage${stageNum}`);
+            stage.querySelector('.stage-icon').className = 'stage-icon processing';
+            stage.querySelector('.stage-icon').innerHTML = '<div class="spinner" style="width: 20px; height: 20px; border-width: 2px; margin: 0;"></div>';
+        }
+
+        function setStageComplete(stageNum, hash) {
+            const stage = document.getElementById(`stage${stageNum}`);
+            stage.querySelector('.stage-icon').className = 'stage-icon complete';
+            stage.querySelector('.stage-icon').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            document.getElementById(`stage${stageNum}Status`).textContent = hash.slice(0, 12) + '...';
+            if (stageNum < 3) {
+                document.querySelectorAll('.stage-connector')[stageNum - 1].classList.add('complete');
+            }
+        }
+
+        function processCheckout() {
+            if (!cart.length) return;
+            if (tamperState.active) {
+                toast('Cannot process transactions while blockchain is compromised', 'error');
+                return;
+            }
+
+            resetProcessingStages();
+            document.getElementById('processingModal').classList.add('active');
+
+            const orderId = `ORD-${++orderNum}`;
+            const purchaseData = [];
+
+            // Stage 1: Reserved
+            setTimeout(() => {
+                setStageProcessing(1);
+            }, 300);
+
+            setTimeout(() => {
+                cart.forEach(item => {
+                    const block1 = blockchain.add({
+                        type: 'RESERVED',
+                        orderId,
+                        parcelId: item.id,
+                        parcelName: item.name,
+                        price: item.price,
+                        status: 'Parcel reserved for purchase',
+                        buyer: '0x7a23b8f91c2e4d5a6b7c8d9e0f1a2b3c4d5e6f9d1'
+                    });
+                    purchaseData.push({
+                        item,
+                        reservedBlock: { hash: block1.hash, index: block1.index, timestamp: block1.timestamp }
+                    });
+                });
+                setStageComplete(1, purchaseData[0].reservedBlock.hash);
+            }, 1200);
+
+            // Stage 2: Payment Confirmed
+            setTimeout(() => {
+                setStageProcessing(2);
+            }, 1500);
+
+            setTimeout(() => {
+                purchaseData.forEach(pd => {
+                    const block2 = blockchain.add({
+                        type: 'PAYMENT_CONFIRMED',
+                        orderId,
+                        parcelId: pd.item.id,
+                        parcelName: pd.item.name,
+                        price: pd.item.price,
+                        crypto: selectedPayment,
+                        cryptoAmount: (pd.item.price / cryptoPrices[selectedPayment]).toFixed(selectedPayment === 'btc' ? 6 : 4),
+                        status: 'Payment verified on network',
+                        txHash: '0x' + Math.random().toString(16).slice(2, 10) + '...'
+                    });
+                    pd.paymentBlock = { hash: block2.hash, index: block2.index, timestamp: block2.timestamp };
+                });
+                setStageComplete(2, purchaseData[0].paymentBlock.hash);
+            }, 2500);
+
+            // Stage 3: Ownership Transferred
+            setTimeout(() => {
+                setStageProcessing(3);
+            }, 2800);
+
+            setTimeout(() => {
+                purchaseData.forEach(pd => {
+                    const block3 = blockchain.add({
+                        type: 'OWNERSHIP_TRANSFERRED',
+                        orderId,
+                        parcelId: pd.item.id,
+                        parcelName: pd.item.name,
+                        price: pd.item.price,
+                        previousOwner: 'IslandChain Registry',
+                        newOwner: '0x7a23b8f91c2e4d5a6b7c8d9e0f1a2b3c4d5e6f9d1',
+                        status: 'Ownership permanently recorded'
+                    });
+                    pd.ownershipBlock = { hash: block3.hash, index: block3.index, timestamp: block3.timestamp };
+
+                    // Store purchase with all 3 stages
+                    purchases.push({
+                        orderId,
+                        parcelId: pd.item.id,
+                        name: pd.item.name,
+                        location: pd.item.location,
+                        price: pd.item.price,
+                        gradient: pd.item.gradient,
+                        crypto: selectedPayment,
+                        stages: {
+                            reserved: pd.reservedBlock,
+                            payment: pd.paymentBlock,
+                            ownership: pd.ownershipBlock
+                        },
+                        blockHash: pd.ownershipBlock.hash,
+                        blockIndex: pd.ownershipBlock.index,
+                        timestamp: new Date().toISOString()
+                    });
+                });
+                setStageComplete(3, purchaseData[0].ownershipBlock.hash);
+            }, 3800);
+
+            // Complete
+            setTimeout(() => {
+                document.getElementById('completeOrderId').textContent = orderId;
+                document.getElementById('completeBlock').textContent = `${purchaseData[0].reservedBlock.index} → ${purchaseData[0].ownershipBlock.index}`;
+                document.getElementById('completeHash').textContent = purchaseData[0].ownershipBlock.hash.slice(0, 24) + '...';
+                cart = [];
+                renderCart();
+                renderProducts();
+                renderPurchases();
+                renderBlockchain();
+                document.getElementById('processingModal').classList.remove('active');
+                showPage('complete');
+            }, 4500);
+        }
+
+        function openModal(id) {
+            const p = parcels.find(x => x.id === id);
+            if (!p) return;
+            currentParcel = p;
+            document.getElementById('modalImage').style.background = p.gradient;
+            document.getElementById('modalLocation').textContent = p.location;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalDescription').textContent = p.description;
+            document.getElementById('modalPrice').textContent = `$${p.price.toLocaleString()}`;
+            document.getElementById('modalFeatures').innerHTML = `<span class="modal-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>${p.size.toLocaleString()} m²</span><span class="modal-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>${p.type}</span>`;
+            document.getElementById('modalCrypto').innerHTML = `<div class="modal-crypto-tag"><span class="mini-badge" style="background: var(--eth-color);">Ξ</span>${(p.price / cryptoPrices.eth).toFixed(2)} ETH</div><div class="modal-crypto-tag"><span class="mini-badge" style="background: var(--btc-color);">₿</span>${(p.price / cryptoPrices.btc).toFixed(4)} BTC</div>`;
+            const owned = purchases.find(x => x.parcelId === p.id);
+            const inCart = cart.find(x => x.id === p.id);
+            const btn = document.getElementById('modalAddBtn');
+            if (owned) { btn.innerHTML = '✓ You Own This Parcel'; btn.disabled = true; }
+            else if (inCart) { btn.innerHTML = '✓ Already in Cart'; btn.disabled = true; }
+            else { btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>Add to Cart'; btn.disabled = false; }
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeModal() { document.getElementById('productModal').classList.remove('active'); currentParcel = null; }
+
+        function addFromModal() { if (currentParcel) { addToCart(currentParcel.id); closeModal(); } }
+
+        function filterParcels(f) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.filter-btn[onclick="filterParcels('${f}')"]`).classList.add('active');
+            renderProducts(f);
+        }
+
+        function showPage(p) {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('shopPage').classList.add('hidden');
+            ['checkoutPage', 'completePage', 'purchasesPage', 'blockchainPage'].forEach(id => document.getElementById(id).classList.remove('active'));
+            if (p === 'shop') { document.getElementById('shopPage').classList.remove('hidden'); document.querySelector('.nav-link[onclick="showPage(\'shop\')"]').classList.add('active'); }
+            else if (p === 'checkout') { document.getElementById('checkoutPage').classList.add('active'); }
+            else if (p === 'complete') { document.getElementById('completePage').classList.add('active'); }
+            else if (p === 'purchases') { document.getElementById('purchasesPage').classList.add('active'); document.querySelector('.nav-link[onclick="showPage(\'purchases\')"]').classList.add('active'); renderPurchases(); }
+            else if (p === 'blockchain') { document.getElementById('blockchainPage').classList.add('active'); document.querySelector('.nav-link[onclick="showPage(\'blockchain\')"]').classList.add('active'); renderBlockchain(); }
+        }
+
+        function demonstrateTamper() {
+            if (blockchain.chain.length < 2) { toast('Make a purchase first to demonstrate tampering', 'error'); return; }
+            if (tamperState.active) { toast('Blockchain already compromised. Restore it first.', 'error'); return; }
+
+            // Store original data for restoration
+            const block = blockchain.chain[1];
+            const originalPrice = block.data.price;
+            tamperState = {
+                active: true,
+                blockIndex: 1,
+                originalData: { price: originalPrice },
+                affectedPurchases: purchases.filter(p => p.blockIndex >= 1).map(p => p.orderId)
+            };
+
+            // Tamper with the data
+            block.data.price = 1;
+
+            // Update modal with details
+            document.getElementById('tamperModalBlock').textContent = '#1';
+            document.getElementById('tamperModalOrder').textContent = block.data.orderId || 'ORD-1001';
+            document.getElementById('tamperModalOriginal').textContent = `$${originalPrice.toLocaleString()}`;
+            document.getElementById('tamperModalTampered').textContent = '$1';
+
+            // Update alert banner
+            document.getElementById('tamperBlockNum').textContent = 'Block #1';
+
+            // Show alert and modal
+            document.getElementById('tamperAlert').classList.add('active');
+            document.getElementById('tamperModal').classList.add('active');
+            document.body.classList.add('chain-invalid');
+
+            // Adjust main content for banner
+            document.querySelector('.main').style.paddingTop = '140px';
+
+            // Update all views
+            renderBlockchain();
+            renderPurchases();
+            renderProducts();
+        }
+
+        function restoreBlockchain() {
+            if (!tamperState.active) { toast('Blockchain is already valid', 'success'); return; }
+
+            // Restore original data
+            blockchain.chain[tamperState.blockIndex].data.price = tamperState.originalData.price;
+
+            // Reset tamper state
+            tamperState = { active: false, blockIndex: null, originalData: null, affectedPurchases: [] };
+
+            // Hide alert and modal
+            document.getElementById('tamperAlert').classList.remove('active');
+            document.getElementById('tamperModal').classList.remove('active');
+            document.body.classList.remove('chain-invalid');
+
+            // Reset main content padding
+            document.querySelector('.main').style.paddingTop = '80px';
+
+            // Update all views
+            renderBlockchain();
+            renderPurchases();
+            renderProducts();
+
+            toast('Blockchain integrity restored successfully!', 'success');
+        }
+
+        function closeTamperModal() {
+            document.getElementById('tamperModal').classList.remove('active');
+            showPage('blockchain');
+        }
+
+        function toast(msg, type = 'success') {
+            const t = document.createElement('div');
+            t.className = `toast ${type}`;
+            t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${type === 'success' ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>' : '<circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>'}</svg><span>${msg}</span>`;
+            document.getElementById('toastContainer').appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+        }
+
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+</html>
